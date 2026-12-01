@@ -1166,9 +1166,9 @@
           </p>
         {/if}
         <details>
-          <summary class="cursor-pointer text-sm"
-            >Hourly data table (accessible alternative)</summary
-          >
+          <summary class="cursor-pointer text-sm">
+            Hourly data table (accessible alternative)
+          </summary>
           <table class="data-table mt-2 text-[0.85rem]">
             <thead>
               <tr>
@@ -1182,22 +1182,22 @@
             <tbody>
               {#each hourlyChartData.labels as label, i (hourlyChartData.isos[i] ?? label)}
                 <tr>
-                  <th scope="row"
-                    >{formatIso(hourlyChartData.isos[i] ?? label)}</th
-                  >
+                  <th scope="row">
+                    {formatIso(hourlyChartData.isos[i] ?? label)}
+                  </th>
                   <td>{hourlyChartData.tempValues[i]}°</td>
-                  <td
-                    >{hourlyChartData.heatIndexValues[i] ?? "—"}{hourlyChartData
+                  <td>
+                    {hourlyChartData.heatIndexValues[i] ?? "—"}{hourlyChartData
                       .heatIndexValues[i] != null
                       ? "°"
-                      : ""}</td
-                  >
-                  <td
-                    >{hourlyChartData.windChillValues[i] ?? "—"}{hourlyChartData
+                      : ""}
+                  </td>
+                  <td>
+                    {hourlyChartData.windChillValues[i] ?? "—"}{hourlyChartData
                       .windChillValues[i] != null
                       ? "°"
-                      : ""}</td
-                  >
+                      : ""}
+                  </td>
                   <td>{hourlyChartData.popValues[i]}%</td>
                 </tr>
               {/each}
@@ -1339,9 +1339,9 @@
                   afdOpen = (e.currentTarget as HTMLDetailsElement).open;
                 }}
               >
-                <summary class="cursor-pointer font-semibold"
-                  >Area Forecast Discussion</summary
-                >
+                <summary class="cursor-pointer font-semibold">
+                  Area Forecast Discussion
+                </summary>
                 <div class="pt-2">
                   {#if afdLoading}
                     <p aria-busy="true">Loading discussion…</p>
@@ -1412,8 +1412,10 @@
             <li class="m-0 list-none">
               <a
                 class="block rounded-lg border border-zinc-200 px-3.5 py-2.5 font-semibold no-underline dark:border-zinc-800"
-                href={NWSURL}>NWS Forecast Page</a
+                href={NWSURL}
               >
+                NWS Forecast Page
+              </a>
             </li>
           {/if}
         </ul>
@@ -1422,9 +1424,9 @@
 
     <p class="mt-6 mb-6 text-center">
       This forecast is generated from the U.S. National Weather Service's
-      <a href="https://www.weather.gov/documentation/services-web-api"
-        >weather.gov API</a
-      >
+      <a href="https://www.weather.gov/documentation/services-web-api">
+        weather.gov API
+      </a>
       using this
       <a href="https://github.com/jquagga/swa">Simple Weather</a> app.
     </p>

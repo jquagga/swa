@@ -187,9 +187,9 @@
           Washington, DC.
         </p>
         <form onsubmit={handleCitySearch}>
-          <label for="city-input" class="mb-1 block text-sm font-medium"
-            >City:</label
-          >
+          <label for="city-input" class="mb-1 block text-sm font-medium">
+            City:
+          </label>
           <input
             id="city-input"
             type="search"

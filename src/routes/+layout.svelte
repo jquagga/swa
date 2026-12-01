@@ -205,8 +205,10 @@
     A new version is available.
     <button
       class="ml-2 cursor-pointer font-semibold underline underline-offset-2"
-      onclick={reload}>Update</button
+      onclick={reload}
     >
+      Update
+    </button>
   </div>
 {/if}
 
@@ -290,8 +292,9 @@
           </div>
         {/if}
       {/if}
-      <a href="https://github.com/jquagga/swa" rel="external noopener">GitHub</a
-      >
+      <a href="https://github.com/jquagga/swa" rel="external noopener">
+        GitHub
+      </a>
     </nav>
   </div>
 </header>

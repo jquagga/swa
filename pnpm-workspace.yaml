@@ -18,3 +18,12 @@ overrides:
   # newest 11.x past minimumReleaseAge; 11.0.7+ also clears the v11.0.0
   # quadratic-compile regression (GHSA-cf2h-pxjq-68xw).
   minimatch: 11.0.9
+  # GHSA-ghv9-86vm-4v8m (Windows batch-file command injection), fixed in 7.1.0.
+  # ESLint caps at ^7.0.6, so it can't float to the patched line on its own;
+  # pin the latest compatible 7.x.
+  cross-spawn: 7.1.2
+
+# The 7.x patched releases are newer than minimumReleaseAge, so exempt just
+# the pinned version from the age check (the global 7-day policy stays intact).
+minimumReleaseAgeExclude:
+  - cross-spawn@7.1.2
