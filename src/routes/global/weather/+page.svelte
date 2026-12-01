@@ -359,9 +359,9 @@
 <svelte:boundary>
   <div class="shell">
     <div class="my-3 flex flex-wrap items-center gap-2">
-      <a href="/global" class="font-semibold no-underline"
-        >{m.weather_new_search()}</a
-      >
+      <a href="/global" class="font-semibold no-underline">
+        {m.weather_new_search()}
+      </a>
       <span class="flex-1"></span>
       <button
         type="button"
@@ -467,9 +467,9 @@
           </p>
         {/if}
         <details>
-          <summary class="cursor-pointer text-sm"
-            >{m.weather_table_toggle()}</summary
-          >
+          <summary class="cursor-pointer text-sm">
+            {m.weather_table_toggle()}
+          </summary>
           <table class="data-table mt-2 text-[0.85rem]">
             <thead>
               <tr>

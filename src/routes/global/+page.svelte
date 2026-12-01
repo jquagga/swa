@@ -188,9 +188,9 @@
         </h2>
         <p class="text-sm">{m.landing_search_body_global()}</p>
         <form onsubmit={handleCitySearch}>
-          <label for="city-input" class="mb-1 block text-sm font-medium"
-            >{m.landing_search_label_global()}</label
-          >
+          <label for="city-input" class="mb-1 block text-sm font-medium">
+            {m.landing_search_label_global()}
+          </label>
           <input
             id="city-input"
             type="search"
