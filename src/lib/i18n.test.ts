@@ -2,7 +2,7 @@
 // every zfp_* narrative fragment), so adding a language is messages-only.
 // Reads the source JSON + project settings from disk (node env).
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

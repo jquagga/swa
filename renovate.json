@@ -1,5 +1,9 @@
 {
-  "extends": ["github>jquagga/renovate-config", "config:js-app"],
+  "extends": [
+    "github>jquagga/renovate-config",
+    "config:js-app",
+    "group:vitePlus"
+  ],
   "packageRules": [
     {
       "description": "svelte-check 4.x rejects TypeScript 7; stay on 6.x until the tsgo migration is planned",

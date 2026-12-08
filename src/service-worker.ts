@@ -1,3 +1,4 @@
+/// <reference lib="webworker" />
 import { version } from "$app/env";
 import { assets, immutable } from "$app/manifest";
 import { resolve } from "$app/paths";

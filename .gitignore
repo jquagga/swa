@@ -31,3 +31,4 @@ vite.config.ts.timestamp-*
 tsconfig.tsbuildinfo
 .agents/*
 .opencode/*
+.vitest/

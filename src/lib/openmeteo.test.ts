@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { fetchWeatherApi } from "openmeteo";
 import { buildHourlyDisplay, fetchOpenMeteo, searchCity } from "./openmeteo.js";
 import type { HourlySeries } from "./zfp/index.js";

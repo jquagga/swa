@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { GET } from "./+server.js";
 
 type Event = Parameters<typeof GET>[0];
