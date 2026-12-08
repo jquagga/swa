@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { buildForecast } from "./index.js";
 import { EN_DICT, withFallback, type ZfpDictionary } from "./dictionary.js";
 import { mapWeatherToEmoji } from "../weather-emoji.js";

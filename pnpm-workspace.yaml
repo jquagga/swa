@@ -22,8 +22,30 @@ overrides:
   # ESLint caps at ^7.0.6, so it can't float to the patched line on its own;
   # pin the latest compatible 7.x.
   cross-spawn: 7.1.2
+  vite@*: "catalog:"
+  vitest@*: "catalog:"
 
 # The 7.x patched releases are newer than minimumReleaseAge, so exempt just
 # the pinned version from the age check (the global 7-day policy stays intact).
 minimumReleaseAgeExclude:
   - cross-spawn@7.1.2
+  - vite-plus
+  - "@voidzero-dev/*"
+  - oxlint
+  - "@oxlint/*"
+  - tsrs
+  - "@tsrs/*"
+  - oxfmt
+  - "@oxfmt/*"
+  - vitest
+  - "@vitest/*"
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vitest: 5.1.2
+  vite-plus: 1.9.0
+  "@vitest/coverage-v8": 5.1.2
+peerDependencyRules:
+  allowAny:
+    - vitest
+  allowedVersions:
+    vitest: "*"

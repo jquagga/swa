@@ -187,7 +187,8 @@ export function buildOpenMeteoChartConfig(
             footer: ((items: never[]) =>
               formatFooter(
                 items as unknown as
-                  TooltipItem<"line">[] | TooltipItem<"bar">[],
+                  | TooltipItem<"line">[]
+                  | TooltipItem<"bar">[],
                 strings,
               )) as never,
           },

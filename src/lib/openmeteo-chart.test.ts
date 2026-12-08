@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { buildOpenMeteoChartConfig } from "./openmeteo-chart.js";
 import type { HourPoint } from "./openmeteo.js";
 
@@ -54,11 +54,9 @@ describe("buildOpenMeteoChartConfig", () => {
     expect(temp.label).toBe("Temperatura");
     expect(feels.label).toBe("Sensación térmica");
     expect(pop.label).toBe("Probabilidad de lluvia");
-    const footer = (
-      cfg.options?.plugins?.tooltip?.callbacks as {
-        footer?: (items: never[]) => string;
-      }
-    ).footer;
+    const footer = cfg.options?.plugins?.tooltip?.callbacks?.footer as
+      | ((items: never[]) => string)
+      | undefined;
     expect(typeof footer).toBe("function");
     const items = [{ dataIndex: 0, dataset: cfg.data.datasets[0] }] as never[];
     expect(footer?.(items)).toBe("Viento 6 mph • Humedad 55%");
