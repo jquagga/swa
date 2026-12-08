@@ -19,7 +19,7 @@
     "format:check": "vp fmt --check .",
     "lint": "vp lint .",
     "test": "vp test run",
-    "test:watch": "vp test",
+    "test:watch": "vp test watch",
     "test:coverage": "vp test run --coverage",
     "deploy": "pnpm run build && wrangler deploy",
     "cf-typegen": "wrangler types src/worker-configuration.d.ts"

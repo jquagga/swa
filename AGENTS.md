@@ -1,21 +1,23 @@
 # AGENTS.md
 
-SvelteKit 3 + Svelte 5 PWA (client-rendered) deployed to Cloudflare Workers. Dual weather providers: US NWS (`/`, `/Weather`) and worldwide Open-Meteo (`/global`, `/global/weather`), with Paraglide i18n (open-ended locales; NWS workflow stays English). pnpm-only repo.
+SvelteKit 3 + Svelte 5 PWA (client-rendered) deployed to Cloudflare Workers. Dual weather providers: US NWS (`/`, `/Weather`) and worldwide Open-Meteo (`/global`, `/global/weather`), with Paraglide i18n (open-ended locales; NWS workflow stays English). Built on Vite+ 1.9.0 (Vite 8.4 / Vitest 5.1.2 / Oxlint / Oxfmt / tsrs). pnpm-only repo.
 
 ## Commands
 
-- `pnpm dev` — local dev (`vite dev`)
-- `pnpm check` — typecheck (`precheck` compiles Paraglide first, then `svelte-kit sync && svelte-check`)
-- `pnpm format` / `pnpm format:check` — Prettier write / verify (Svelte + Tailwind plugins; config in `prettier.config.js`, ignores in `.prettierignore`)
-- `pnpm lint` — ESLint flat config (`eslint.config.js`: JS + non-type-checked TS + Svelte, Prettier-compatible; `svelte-check` remains the type layer)
-- `pnpm test` / `pnpm test:watch` / `pnpm test:coverage` — Vitest unit suites (`src/**/*.test.ts`, node env; `/coverage` output is gitignored)
+- `pnpm dev` — local dev (`vp dev`, Vite+ built-in)
+- `pnpm check` — project typecheck (`precheck` compiles Paraglide first, then `svelte-kit sync && svelte-check`); `pnpm exec vp run check` runs this script, while `pnpm exec vp check` is the Vite+ built-in (Oxfmt + Oxlint + tsrs type checks)
+- `pnpm format` / `pnpm format:check` — Oxfmt write / verify via `vp fmt`; config in `vite.config.ts#fmt` (Tailwind class sorting + Svelte association preserved), and `.prettierignore` is still honored as an ignore path
+- `pnpm lint` — Oxlint via `vp lint`; config merged into `vite.config.ts#lint` from the old `eslint.config.js` (`eslint-plugin-svelte` JS plugin, `vite-plus/prefer-vite-plus-imports` on, `typeAware`/`typeCheck` on)
+- `pnpm test` / `pnpm test:watch` / `pnpm test:coverage` — `vp test` / `vp test watch` / `vp test run --coverage` (Vitest 5 unit suites, `src/**/*.test.ts`, node env; `/coverage` output is gitignored). Tests import from `vite-plus/test`
 - `pnpm run paraglide` — regenerate `src/lib/paraglide/` from `project.inlang/settings.json` + `messages/*.json` (generated dir is gitignored; `precheck` regenerates before `check`/`build`, while unit tests never touch generated code so `test` works on clean checkouts)
-- `pnpm build` — production build (`vite build`)
+- `pnpm build` — production build (`vp build`)
 - `pnpm preview` — build + `wrangler dev`
 - `pnpm deploy` — build + `wrangler deploy`
 - `pnpm cf-typegen` — regenerate `src/worker-configuration.d.ts` via `wrangler types`; never hand-edit that file
-- typescript pinned to 6.x — svelte-check 4 rejects TS7 without an experimental dual-install setup; `renovate.json` blocks `>=7`
-- Requires pnpm (`preinstall: only-allow pnpm`, `engine-strict=true` in `.npmrc`)
+- typescript pinned to 6.x — svelte-check 4 rejects TS7 without an experimental dual-install setup; `renovate.json` blocks `>=7` and adds `group:vitePlus`
+- Requires pnpm (`preinstall: only-allow pnpm`, `engine-strict=true` in `.npmrc`) and Node `^22.18.0 || ^24.11.0 || >=26.0.0` (Vite+ CLI requirement)
+- No library build: this is an app, so use `vp build`, not `vp pack`
+- Pre-commit hook `.vite-hooks/pre-commit` runs `vp staged` (`vp check --fix` on staged files from the `staged` block); `prepare` runs `vp config && svelte-kit sync`
 
 ## Architecture
 
@@ -29,7 +31,8 @@ SvelteKit 3 + Svelte 5 PWA (client-rendered) deployed to Cloudflare Workers. Dua
 - Header (`+layout.svelte`) has the NWS/OpenMeteo provider toggle (navigates `/`↔`/global`, persists `swa:provider`), language picker, and units toggle (visible on `/global*`, persists `swa:units`). `/` auto-redirects to `/global` when the resolved provider is Open-Meteo. Stale `landing_*_nws` message keys were removed with the Census workflow — don't re-add NWS-specific landing strings; the NWS landing page hardcodes English.
 - `vite.config.ts` `connect-src` additionally allows `api.open-meteo.com`, `geocoding-api.open-meteo.com` (Nominatim is proxied same-origin so needs no entry).
 - `vite.config.ts` relies on SvelteKit route splitting + dynamic `import("maplibre-gl")` (do NOT add `manualChunks`: Vite 8 builds the SW with code-splitting off and rejects it). MapLibre worker must load via `maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url` + `setWorkerUrl` (see `Weather/+page.svelte`).
-- Svelte 5 runes (`$state`, `$derived`) throughout; `tsconfig.json` has `strict` with `checkJs: false` and excludes `src/service-worker.ts`.
-- Unit tests are colocated (`src/**/*.test.ts`, Vitest node env) and typechecked by `svelte-check`, so keep them type-clean (no `any` leaks, no unused imports). `localStorage` is stubbed per-file with an in-memory map; the `openmeteo` SDK is faked via `vi.mock` (see `openmeteo.test.ts` for the UTC-expansion regression pin); `/reverse` server tests call `GET` with a `Parameters<typeof GET>[0]`-cast URL and stubbed `fetch` (the `./$types` import is type-only, so no generated types are needed at runtime). Keep `src/lib/zfp/` framework-free — no Svelte/Paraglide imports, or the node-env suites break.
+- `vite.config.ts` is the single tool config: `defineConfig`/`lazyPlugins` from `vite-plus`, with app plugins wrapped in `lazyPlugins` so check/lint/fmt skip them; its `lint`/`fmt`/`staged` blocks replaced the old `eslint.config.js`/`prettier.config.js`. `vitest.config.ts` remains for test-only settings (`#lib` alias, node env, coverage) and imports `defineConfig` from `vite-plus`; `vp test` still discovers it. pnpm catalogs/overrides live in `pnpm-workspace.yaml` (`vite` → `@voidzero-dev/vite-plus-core`, `vitest`, `vite-plus`, `@vitest/coverage-v8`; keep `vite@*`/`vitest@*` overrides and the toolchain `minimumReleaseAgeExclude` entries).
+- Svelte 5 runes (`$state`, `$derived`) throughout; `tsconfig.json` has `strict` with `checkJs: false` and excludes `src/service-worker.ts`. The `/// <reference lib="webworker" />` at the top of `src/service-worker.ts` is required so `vp check`'s tsrs type-aware path can check that file (`ServiceWorkerGlobalScope`, `FetchEvent`, event parameter types).
+- Unit tests are colocated (`src/**/*.test.ts`, Vitest 5 node env) and typechecked by `svelte-check`, so keep them type-clean (no `any` leaks, no unused imports). Test files import from `vite-plus/test`. No Vitest v4 compatibility settings were generated (the project was already on Vitest 5.1.2) and no tsdown compatibility settings exist (no `vp pack`). `localStorage` is stubbed per-file with an in-memory map; the `openmeteo` SDK is faked via `vi.mock` (see `openmeteo.test.ts` for the UTC-expansion regression pin); `/reverse` server tests call `GET` with a `Parameters<typeof GET>[0]`-cast URL and stubbed `fetch` (the `./$types` import is type-only, so no generated types are needed at runtime). Keep `src/lib/zfp/` framework-free — no Svelte/Paraglide imports, or the node-env suites break.
 - `wrangler.jsonc`: no `main` field — `@sveltejs/adapter-cloudflare@9` sets the Worker entry automatically and rejects an explicit `main`. Custom asset headers live in root `_headers` (required at project root by the adapter); use `pnpm deploy`. `_headers` must NOT set `Content-Security-Policy` — SvelteKit generates it (per-build bootstrap hashes) from `csp` in `vite.config.ts`.
 - `.github/workflows/ci.yml` runs `pnpm format:check` + `pnpm lint` + `pnpm test` + `pnpm check` + `pnpm build` (fail-fast order); `dependency-review`/`scorecard` are supply-chain only.
