@@ -85,18 +85,25 @@
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         try {
-          const { label } = await reverseLabel(
-            pos.coords.latitude,
-            pos.coords.longitude,
-            prefs.locale,
-          );
+          let label: string | undefined;
+          try {
+            ({ label } = await reverseLabel(
+              pos.coords.latitude,
+              pos.coords.longitude,
+              prefs.locale,
+            ));
+          } catch {
+            // Reverse labeling is optional; still navigate with raw coords.
+          }
           await navigateToWeather(
             pos.coords.latitude,
             pos.coords.longitude,
             label,
           );
         } catch {
-          await navigateToWeather(pos.coords.latitude, pos.coords.longitude);
+          geolocationError = m.error_address_failed();
+        } finally {
+          isGeolocating = false;
         }
       },
       (error) => {

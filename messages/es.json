@@ -33,6 +33,8 @@
   "weather_loading": "Cargando datos meteorológicos...",
   "weather_offline": "Sin conexión — mostrando pronóstico guardado",
   "weather_retry": "Intentar de nuevo",
+  "weather_refresh_failed": "Error al actualizar — se muestra el último pronóstico disponible.",
+  "weather_chart_aria": "Temperatura por hora, sensación térmica y probabilidad de precipitación durante las próximas 24 horas",
   "weather_hero_current": "Condiciones actuales",
   "weather_next_24h": "Próximas 24 horas",
   "weather_7day": "Pronóstico de 7 días",

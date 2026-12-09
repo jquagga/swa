@@ -1,4 +1,5 @@
 /// <reference lib="webworker" />
+/// <reference types="@sveltejs/kit" />
 import { version } from "$app/env";
 import { assets, immutable } from "$app/manifest";
 import { resolve } from "$app/paths";
@@ -109,6 +110,10 @@ self.addEventListener("activate", (event) => {
       meta?.current && meta.current !== CACHE
         ? meta.current
         : (candidates[0] ?? null);
+    // A fresh install has no prior build cache to replace; only announce
+    // an update to open tabs when this activation actually replaces one.
+    const replacedPreviousBuild =
+      previous !== null && candidates.includes(previous);
 
     for (const key of await caches.keys()) {
       if (key === CACHE || key === META_CACHE || key === previous) continue;
@@ -117,7 +122,9 @@ self.addEventListener("activate", (event) => {
     await writeMeta({ current: CACHE });
 
     await self.clients.claim();
-    await broadcast("SW_UPDATED");
+    if (replacedPreviousBuild) {
+      await broadcast("SW_UPDATED");
+    }
   }
 
   event.waitUntil(deleteOldCaches());

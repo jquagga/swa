@@ -23,6 +23,11 @@ export const prefs = $state({
 let initialized = false;
 
 function applyRuntimeLocale(l: AppLocale, opts?: { reload?: boolean }): void {
+  // hooks.server.ts stamps the prerendered shell; keep its lang attribute
+  // in sync with the locale the client actually applies.
+  if (typeof document !== "undefined") {
+    document.documentElement.lang = l;
+  }
   // Only hand tags Paraglide knows to the runtime; anything else stays
   // as an app-level preference with Paraglide on its fallback.
   if ((locales as readonly string[]).includes(l)) {
