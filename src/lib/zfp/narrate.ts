@@ -32,12 +32,10 @@ export interface Narrative {
  */
 export function buildNarrative(
   s: PeriodSummary,
-  periodIndex: number,
   units: DisplayUnits = "metric",
   dict: ZfpDictionary = EN_DICT,
   locale = "en",
 ): Narrative {
-  void periodIndex;
   const w = s.wmo;
   const convective = s.showersSumMm >= 0.5 || w.thunderFrac >= 0.1;
   const { kind, heavy } = resolveKind(s);

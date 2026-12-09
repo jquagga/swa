@@ -339,7 +339,7 @@
   }
 
   let hourlyChartData = $derived.by((): ChartData =>
-    buildHourlyChartData(gridData.properties, hourLabelFmt),
+    buildHourlyChartData(gridData.properties, hourLabelFmt, nowMs),
   );
 
   let chartReady = $derived(
@@ -784,6 +784,7 @@
   function clearLocationState(): void {
     point = {};
     alerts = { features: [] };
+    clearBadge();
     forecast = {};
     gridData = {};
     NWSURL = "";
@@ -902,6 +903,10 @@
       saveCached(latitude, longitude);
     } catch (error) {
       console.error("Error fetching alerts:", error);
+      if (isCurrentRequest(requestId)) {
+        alerts = { features: [] };
+        updateBadge();
+      }
     }
   }
 

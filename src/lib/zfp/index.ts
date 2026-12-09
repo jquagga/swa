@@ -46,15 +46,14 @@ export function buildForecast(
     nowMs = Date.now(),
     locale = "en",
   } = options;
-  return summarizeAll(series, nowMs).map((summary, i) => {
+  return summarizeAll(series, nowMs).map((summary) => {
     const { text, shortForecast } = buildNarrative(
       summary,
-      i,
       units,
       dictionary,
       locale,
     );
-    const en = buildNarrative(summary, i, units, EN_DICT, "en");
+    const en = buildNarrative(summary, units, EN_DICT, "en");
     return {
       summary,
       narrativeEn: en.text,

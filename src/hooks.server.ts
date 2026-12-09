@@ -23,8 +23,12 @@ function localeFromCookie(cookieHeader: string | null): string {
   for (const part of cookieHeader.split(";")) {
     const [name, ...rest] = part.trim().split("=");
     if (name === COOKIE_NAME) {
-      const value = decodeURIComponent(rest.join("="));
-      if (LOCALES.includes(value)) return value;
+      try {
+        const value = decodeURIComponent(rest.join("="));
+        if (LOCALES.includes(value)) return value;
+      } catch {
+        // malformed percent escapes fall back to the base locale
+      }
     }
   }
   return BASE_LOCALE;

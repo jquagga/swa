@@ -55,6 +55,9 @@
   let fetchedAt = $state<string | null>(null);
   let requestId = 0;
 
+  // Tick so ZFP periods and hourly slots advance on long-open pages.
+  let nowMs = $state(Date.now());
+
   let coords = $derived.by(() => {
     const latStr = page.url.searchParams.get("lat");
     const lonStr = page.url.searchParams.get("lon");
@@ -129,7 +132,7 @@
       return buildForecast(series, {
         dictionary: zfpDict,
         units: prefs.units,
-        locale: prefs.locale,
+        nowMs,
       });
     } catch (e) {
       console.error("ZFP build failed:", e);
@@ -140,7 +143,7 @@
   let hours = $derived.by((): HourPoint[] => {
     if (!series) return [];
     try {
-      return buildHourlyDisplay(series, prefs.units, hourLabelFmt);
+      return buildHourlyDisplay(series, prefs.units, hourLabelFmt, nowMs);
     } catch (e) {
       console.error("Hourly build failed:", e);
       return [];
@@ -266,6 +269,7 @@
       const strings = chartStrings();
       if (instance) {
         const next = buildOpenMeteoChartConfig(data, formatIso, unit, strings);
+        if (next.options) instance.options = next.options;
         instance.data.labels = next.data.labels;
         instance.data.datasets = next.data.datasets;
         instance.update("none");
@@ -346,6 +350,13 @@
     isOffline = false;
     void load(c.lat, c.lon, req);
   });
+
+  $effect(() => {
+    const timer = setInterval(() => {
+      nowMs = Date.now();
+    }, 60_000);
+    return () => clearInterval(timer);
+  });
 </script>
 
 <svelte:head>
@@ -368,7 +379,7 @@
         class="btn"
         onclick={refresh}
         disabled={isLoading}
-        aria-label="Refresh forecast"
+        aria-label={m.weather_refresh()}
       >
         {m.weather_refresh()}
       </button>
@@ -402,8 +413,12 @@
       </div>
     {/if}
 
+    {#if fetchError && series}
+      <p class="err" role="status">{m.weather_refresh_failed()}</p>
+    {/if}
+
     {#if isLoading && !series}
-      <div aria-busy="true" aria-label="Fetching weather data">
+      <div aria-busy="true" aria-label={m.weather_loading()}>
         <div
           class="my-4 h-36 animate-pulse rounded-lg bg-zinc-200 motion-reduce:animate-none dark:bg-zinc-800"
         ></div>
@@ -454,7 +469,7 @@
         <div class="mt-5 h-[260px] md:h-[340px]">
           <canvas
             id="omChart"
-            aria-label="Hourly temperature, feels-like, and chance of precipitation for the next 24 hours"
+            aria-label={m.weather_chart_aria()}
             {@attach chartAttachment}
           ></canvas>
         </div>

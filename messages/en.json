@@ -33,6 +33,8 @@
   "weather_loading": "Loading weather data...",
   "weather_offline": "Offline — showing cached forecast",
   "weather_retry": "Try again",
+  "weather_refresh_failed": "Refresh failed — showing the last available forecast.",
+  "weather_chart_aria": "Hourly temperature, feels-like, and chance of precipitation for the next 24 hours",
   "weather_hero_current": "Current conditions",
   "weather_next_24h": "Next 24 hours",
   "weather_7day": "7-day forecast",
