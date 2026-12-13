@@ -163,6 +163,13 @@ html.ios-pwa body {
   background: light-dark(var(--color-white), var(--color-zinc-900));
 }
 
+/* Column labels for the stacked card layout. They live in the DOM so
+ * screen readers announce each value with its column name once the header
+ * row is hidden; in the table layout the visible headers take over. */
+.table-cell-label {
+  display: none;
+}
+
 @container (width < 560px) {
   .table-wrapper table,
   .table-wrapper thead,
@@ -210,9 +217,8 @@ html.ios-pwa body {
       light-dark(var(--color-zinc-200), var(--color-zinc-700));
   }
 
-  .table-wrapper td::before {
-    content: attr(data-label);
+  .table-cell-label {
+    display: inline;
     font-weight: 600;
-    text-align: start;
   }
 }

@@ -1205,22 +1205,28 @@
                     <th scope="row">
                       {formatIso(hourlyChartData.isos[i] ?? label)}
                     </th>
-                    <td data-label="Temp">
+                    <td>
+                      <span class="table-cell-label">Temp</span>
                       {hourlyChartData.tempValues[i]}°
                     </td>
-                    <td data-label="Heat index">
+                    <td>
+                      <span class="table-cell-label">Heat index</span>
                       {hourlyChartData.heatIndexValues[i] ??
                         "—"}{hourlyChartData.heatIndexValues[i] != null
                         ? "°"
                         : ""}
                     </td>
-                    <td data-label="Wind chill">
+                    <td>
+                      <span class="table-cell-label">Wind chill</span>
                       {hourlyChartData.windChillValues[i] ??
                         "—"}{hourlyChartData.windChillValues[i] != null
                         ? "°"
                         : ""}
                     </td>
-                    <td data-label="Precip">{hourlyChartData.popValues[i]}%</td>
+                    <td>
+                      <span class="table-cell-label">Precip</span>
+                      {hourlyChartData.popValues[i]}%
+                    </td>
                   </tr>
                 {/each}
               </tbody>

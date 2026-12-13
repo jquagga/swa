@@ -510,11 +510,24 @@
                 {#each hours as h (h.iso)}
                   <tr>
                     <th scope="row">{formatIso(h.iso)}</th>
-                    <td data-label={m.weather_table_temp()}>{h.temp}°</td>
-                    <td data-label={m.weather_table_feels()}>
+                    <td>
+                      <span class="table-cell-label">
+                        {m.weather_table_temp()}
+                      </span>
+                      {h.temp}°
+                    </td>
+                    <td>
+                      <span class="table-cell-label">
+                        {m.weather_table_feels()}
+                      </span>
                       {h.feelsLike}°
                     </td>
-                    <td data-label={m.weather_table_precip()}>{h.pop}%</td>
+                    <td>
+                      <span class="table-cell-label">
+                        {m.weather_table_precip()}
+                      </span>
+                      {h.pop}%
+                    </td>
                   </tr>
                 {/each}
               </tbody>
