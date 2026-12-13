@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "license": "AGPL-3.0-only",
   "type": "module",
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.27.0",
   "scripts": {
     "preinstall": "npx only-allow pnpm",
     "dev": "vp dev",
@@ -25,28 +25,28 @@
     "cf-typegen": "wrangler types src/worker-configuration.d.ts"
   },
   "devDependencies": {
-    "@inlang/paraglide-js": "3.2.2",
+    "@inlang/paraglide-js": "3.5.0",
     "@sveltejs/adapter-cloudflare": "9.0.1",
-    "@sveltejs/kit": "3.4.1",
-    "@sveltejs/vite-plugin-svelte": "7.3.2",
+    "@sveltejs/kit": "3.5.0",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "catalog:",
     "eslint-plugin-svelte": "3.24.1",
     "globals": "17.15.0",
     "picomatch": "4.0.7",
-    "svelte": "5.60.0",
+    "svelte": "5.60.2",
     "svelte-check": "4.7.9",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vite": "catalog:",
     "vitest": "catalog:",
-    "wrangler": "4.170.0",
+    "wrangler": "4.171.0",
     "vite-plus": "catalog:"
   },
   "dependencies": {
     "chart.js": "4.6.2",
-    "maplibre-gl": "6.20.0",
+    "maplibre-gl": "6.21.0",
     "openmeteo": "1.2.3"
   },
   "imports": {
