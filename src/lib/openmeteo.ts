@@ -54,10 +54,12 @@ export async function searchCity(
   count = 5,
   signal?: AbortSignal,
 ): Promise<GeocodingResult[]> {
-  const url =
-    `${GEOCODING_URL}?name=${encodeURIComponent(name.trim())}` +
-    `&count=${count}&language=${encodeURIComponent(language)}&format=json`;
-  const res = await fetch(url, { signal });
+  const url = new URL(GEOCODING_URL);
+  url.searchParams.set("name", name.trim());
+  url.searchParams.set("count", String(count));
+  url.searchParams.set("language", language);
+  url.searchParams.set("format", "json");
+  const res = await fetch(url.toString(), { signal });
   if (!res.ok) throw new Error(`Geocoding error: ${res.status}`);
   const data = (await res.json()) as { results?: GeocodingResult[] };
   return data.results ?? [];

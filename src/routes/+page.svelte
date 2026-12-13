@@ -113,15 +113,12 @@
     isSearching = true;
 
     try {
-      const timeoutId = setTimeout(() => controller.abort(), 15000);
-
       const results = await searchCity(
         query.trim(),
         "en",
         5,
-        controller.signal,
+        AbortSignal.any([controller.signal, AbortSignal.timeout(15_000)]),
       );
-      clearTimeout(timeoutId);
 
       // A newer submit superseded this one — drop its results.
       if (searchController !== controller) return;
@@ -186,29 +183,34 @@
           Uses the Open-Meteo geocoder. A city or town name is enough. Example:
           Washington, DC.
         </p>
-        <form onsubmit={handleCitySearch}>
-          <label for="city-input" class="mb-1 block text-sm font-medium">
-            City:
-          </label>
-          <input
-            id="city-input"
-            type="search"
-            name="city"
-            placeholder="Washington, DC"
-            aria-label="City"
-            class="input"
-            bind:value={query}
-          />
+        <search>
+          <form onsubmit={handleCitySearch}>
+            <label for="city-input" class="mb-1 block text-sm font-medium">
+              City:
+            </label>
+            <input
+              id="city-input"
+              type="search"
+              name="city"
+              placeholder="Washington, DC"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="search"
+              class="input"
+              bind:value={query}
+            />
 
-          <div class="mt-3">
-            {#if searchError}
-              <p class="err" role="alert">{searchError}</p>
-            {/if}
-            <button class="btn mt-2" type="submit" disabled={isSearching}>
-              {searchButtonText}
-            </button>
-          </div>
-        </form>
+            <div class="mt-3">
+              {#if searchError}
+                <p class="err" role="alert">{searchError}</p>
+              {/if}
+              <button class="btn mt-2" type="submit" disabled={isSearching}>
+                {searchButtonText}
+              </button>
+            </div>
+          </form>
+        </search>
         {#if candidates.length > 0}
           <p class="meta mt-3">Pick a match to see its NWS forecast:</p>
           <ul class="m-0 mt-2 grid list-none gap-2 p-0">

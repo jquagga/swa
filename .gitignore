@@ -8,6 +8,7 @@ node_modules
 /.svelte-kit
 /build
 /coverage
+skills-lock.json
 
 # OS
 .DS_Store
