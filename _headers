@@ -9,7 +9,6 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
-  X-XSS-Protection: 1; mode=block
   # NOTE: no Content-Security-Policy here — SvelteKit generates it (with
   # per-build hashes for its inline bootstrap script) via `csp` in
   # vite.config.ts. A second policy would intersect and re-block the page.

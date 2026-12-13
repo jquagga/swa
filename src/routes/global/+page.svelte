@@ -135,14 +135,12 @@
     searchController = controller;
     isSearching = true;
     try {
-      const timeoutId = setTimeout(() => controller.abort(), 15000);
       const results = await searchCity(
         query.trim(),
         prefs.locale,
         5,
-        controller.signal,
+        AbortSignal.any([controller.signal, AbortSignal.timeout(15_000)]),
       );
-      clearTimeout(timeoutId);
       if (searchController !== controller) return;
       if (!results.length) {
         searchError = m.error_address_not_found();
@@ -194,28 +192,33 @@
           {m.landing_search_title_global()}
         </h2>
         <p class="text-sm">{m.landing_search_body_global()}</p>
-        <form onsubmit={handleCitySearch}>
-          <label for="city-input" class="mb-1 block text-sm font-medium">
-            {m.landing_search_label_global()}
-          </label>
-          <input
-            id="city-input"
-            type="search"
-            name="city"
-            placeholder={m.landing_search_placeholder_global()}
-            aria-label={m.landing_search_label_global()}
-            class="input"
-            bind:value={query}
-          />
-          <div class="mt-3">
-            {#if searchError}
-              <p class="err" role="alert">{searchError}</p>
-            {/if}
-            <button class="btn mt-2" type="submit" disabled={isSearching}>
-              {searchButtonText}
-            </button>
-          </div>
-        </form>
+        <search>
+          <form onsubmit={handleCitySearch}>
+            <label for="city-input" class="mb-1 block text-sm font-medium">
+              {m.landing_search_label_global()}
+            </label>
+            <input
+              id="city-input"
+              type="search"
+              name="city"
+              placeholder={m.landing_search_placeholder_global()}
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="search"
+              class="input"
+              bind:value={query}
+            />
+            <div class="mt-3">
+              {#if searchError}
+                <p class="err" role="alert">{searchError}</p>
+              {/if}
+              <button class="btn mt-2" type="submit" disabled={isSearching}>
+                {searchButtonText}
+              </button>
+            </div>
+          </form>
+        </search>
         {#if candidates.length > 0}
           <p class="meta mt-3">{m.landing_search_hint()}</p>
           <ul class="m-0 mt-2 grid list-none gap-2 p-0">

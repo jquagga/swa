@@ -58,24 +58,16 @@ function retryDelayMs(error: Error, attempt: number): number {
 }
 
 async function fetchOnce<T>(url: string, headers: HeadersInit): Promise<T> {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
-  try {
-    const response = await fetch(url, {
-      headers,
-      signal: controller.signal,
-    });
+  const response = await fetch(url, {
+    headers,
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+  });
 
-    if (!response.ok) {
-      throw new HttpError(response.status, response.headers.get("retry-after"));
-    }
-
-    return (await response.json()) as T;
-  } finally {
-    // Always clear the timeout, including on the error paths — otherwise it
-    // stays armed until the 10s window elapses.
-    clearTimeout(timeoutId);
+  if (!response.ok) {
+    throw new HttpError(response.status, response.headers.get("retry-after"));
   }
+
+  return (await response.json()) as T;
 }
 
 export async function fetchData<T>(url: string): Promise<T> {

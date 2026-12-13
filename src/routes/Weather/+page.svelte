@@ -973,7 +973,10 @@
         return;
       }
       if (error instanceof Error) {
-        if (error.message.includes("HTTP error")) {
+        if (error.name === "TimeoutError") {
+          geolocationError =
+            "The weather service took too long to respond. Please try again.";
+        } else if (error.message.includes("HTTP error")) {
           geolocationError =
             "Unable to fetch weather data. The service may be temporarily unavailable.";
         } else if (
@@ -1052,7 +1055,8 @@
     {/if}
 
     {#if showLoading}
-      <div aria-busy="true" aria-label="Fetching weather data">
+      <div role="status">
+        <span class="sr-only">Fetching weather data</span>
         <div
           class="my-4 h-36 animate-pulse rounded-lg bg-zinc-200 motion-reduce:animate-none dark:bg-zinc-800"
         ></div>
@@ -1126,7 +1130,7 @@
             )}"
           >
             <summary
-              class="cursor-pointer list-none px-3 py-2.5 font-bold before:content-['⚠_'] [&::-webkit-details-marker]:hidden"
+              class="alert-warn cursor-pointer list-none px-3 py-2.5 font-bold [&::-webkit-details-marker]:hidden"
             >
               {alert.properties.event}
               <span class="ml-2 text-xs font-normal opacity-85">
@@ -1157,57 +1161,77 @@
     {#if chartReady}
       <section aria-labelledby="hourly-heading">
         <h2 id="hourly-heading">Next 24 hours</h2>
-        <div class="mt-5 h-[260px] md:h-[340px]">
-          <canvas
-            id="myChart"
-            aria-label="Hourly temperature, heat index, wind chill, and chance of precipitation for the next 24 hours"
-            {@attach chartAttachment}
-          ></canvas>
-        </div>
-        {#if hourlyHigh !== null && hourlyLow !== null}
-          <p class="meta mt-1.5">
-            High {hourlyHigh}° • Low {hourlyLow}° • Bars show chance of
-            precipitation (right axis).
-          </p>
-        {/if}
+        <figure class="m-0 mt-5">
+          <div class="h-[260px] md:h-[340px]">
+            <!-- The chart is a visual duplicate of the data table below. -->
+            <canvas id="myChart" aria-hidden="true" {@attach chartAttachment}
+            ></canvas>
+          </div>
+          {#if hourlyHigh !== null && hourlyLow !== null}
+            <figcaption class="meta mt-1.5">
+              High {hourlyHigh}° • Low {hourlyLow}° • Bars show chance of
+              precipitation (right axis).
+            </figcaption>
+          {/if}
+        </figure>
         <details>
           <summary class="cursor-pointer text-sm">
             Hourly data table (accessible alternative)
           </summary>
-          <table class="data-table mt-2 text-[0.85rem]">
-            <thead>
-              <tr>
-                <th scope="col">Time</th>
-                <th scope="col">Temp</th>
-                <th scope="col">Heat index</th>
-                <th scope="col">Wind chill</th>
-                <th scope="col">Precip</th>
-              </tr>
-            </thead>
-            <tbody>
-              {#each hourlyChartData.labels as label, i (hourlyChartData.isos[i] ?? label)}
+          <!-- Scrollable regions must be keyboard reachable (WCAG 2.1.1). -->
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+          <div
+            class="table-wrapper mt-2"
+            role="region"
+            tabindex="0"
+            aria-labelledby="hourly-table-caption"
+          >
+            <table class="data-table text-[0.85rem]">
+              <caption id="hourly-table-caption" class="sr-only">
+                Hourly forecast for the next 24 hours
+              </caption>
+              <thead>
                 <tr>
-                  <th scope="row">
-                    {formatIso(hourlyChartData.isos[i] ?? label)}
-                  </th>
-                  <td>{hourlyChartData.tempValues[i]}°</td>
-                  <td>
-                    {hourlyChartData.heatIndexValues[i] ?? "—"}{hourlyChartData
-                      .heatIndexValues[i] != null
-                      ? "°"
-                      : ""}
-                  </td>
-                  <td>
-                    {hourlyChartData.windChillValues[i] ?? "—"}{hourlyChartData
-                      .windChillValues[i] != null
-                      ? "°"
-                      : ""}
-                  </td>
-                  <td>{hourlyChartData.popValues[i]}%</td>
+                  <th scope="col">Time</th>
+                  <th scope="col">Temp</th>
+                  <th scope="col">Heat index</th>
+                  <th scope="col">Wind chill</th>
+                  <th scope="col">Precip</th>
                 </tr>
-              {/each}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {#each hourlyChartData.labels as label, i (hourlyChartData.isos[i] ?? label)}
+                  <tr>
+                    <th scope="row">
+                      {formatIso(hourlyChartData.isos[i] ?? label)}
+                    </th>
+                    <td>
+                      <span class="table-cell-label">Temp</span>
+                      {hourlyChartData.tempValues[i]}°
+                    </td>
+                    <td>
+                      <span class="table-cell-label">Heat index</span>
+                      {hourlyChartData.heatIndexValues[i] ??
+                        "—"}{hourlyChartData.heatIndexValues[i] != null
+                        ? "°"
+                        : ""}
+                    </td>
+                    <td>
+                      <span class="table-cell-label">Wind chill</span>
+                      {hourlyChartData.windChillValues[i] ??
+                        "—"}{hourlyChartData.windChillValues[i] != null
+                        ? "°"
+                        : ""}
+                    </td>
+                    <td>
+                      <span class="table-cell-label">Precip</span>
+                      {hourlyChartData.popValues[i]}%
+                    </td>
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
         </details>
       </section>
     {/if}
@@ -1349,7 +1373,7 @@
                 </summary>
                 <div class="pt-2">
                   {#if afdLoading}
-                    <p aria-busy="true">Loading discussion…</p>
+                    <p role="status">Loading discussion…</p>
                   {:else if afdError}
                     <p class="err" role="alert">{afdError}</p>
                     <button
@@ -1427,14 +1451,16 @@
       </section>
     {/if}
 
-    <p class="mt-6 mb-6 text-center">
-      This forecast is generated from the U.S. National Weather Service's
-      <a href="https://www.weather.gov/documentation/services-web-api">
-        weather.gov API
-      </a>
-      using this
-      <a href="https://github.com/jquagga/swa">Simple Weather</a> app.
-    </p>
+    <footer class="mt-6 mb-6 text-center">
+      <p>
+        This forecast is generated from the U.S. National Weather Service's
+        <a href="https://www.weather.gov/documentation/services-web-api">
+          weather.gov API
+        </a>
+        using this
+        <a href="https://github.com/jquagga/swa">Simple Weather</a> app.
+      </p>
+    </footer>
   </div>
 
   {#snippet failed(error, reset)}

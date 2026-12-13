@@ -418,7 +418,8 @@
     {/if}
 
     {#if isLoading && !series}
-      <div aria-busy="true" aria-label={m.weather_loading()}>
+      <div role="status">
+        <span class="sr-only">{m.weather_loading()}</span>
         <div
           class="my-4 h-36 animate-pulse rounded-lg bg-zinc-200 motion-reduce:animate-none dark:bg-zinc-800"
         ></div>
@@ -466,45 +467,72 @@
     {#if chartReady}
       <section aria-labelledby="hourly-heading">
         <h2 id="hourly-heading">{m.weather_next_24h()}</h2>
-        <div class="mt-5 h-[260px] md:h-[340px]">
-          <canvas
-            id="omChart"
-            aria-label={m.weather_chart_aria()}
-            {@attach chartAttachment}
-          ></canvas>
-        </div>
-        {#if hourlyHigh !== null && hourlyLow !== null}
-          <p class="meta mt-1.5">
-            {m.weather_chart_caption({
-              high: `${hourlyHigh}°`,
-              low: `${hourlyLow}°`,
-            })}
-          </p>
-        {/if}
+        <figure class="m-0 mt-5">
+          <div class="h-[260px] md:h-[340px]">
+            <!-- The chart is a visual duplicate of the data table below. -->
+            <canvas id="omChart" aria-hidden="true" {@attach chartAttachment}
+            ></canvas>
+          </div>
+          {#if hourlyHigh !== null && hourlyLow !== null}
+            <figcaption class="meta mt-1.5">
+              {m.weather_chart_caption({
+                high: `${hourlyHigh}°`,
+                low: `${hourlyLow}°`,
+              })}
+            </figcaption>
+          {/if}
+        </figure>
         <details>
           <summary class="cursor-pointer text-sm">
             {m.weather_table_toggle()}
           </summary>
-          <table class="data-table mt-2 text-[0.85rem]">
-            <thead>
-              <tr>
-                <th scope="col">{m.weather_table_time()}</th>
-                <th scope="col">{m.weather_table_temp()}</th>
-                <th scope="col">{m.weather_table_feels()}</th>
-                <th scope="col">{m.weather_table_precip()}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {#each hours as h (h.iso)}
+          <!-- Scrollable regions must be keyboard reachable (WCAG 2.1.1). -->
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+          <div
+            class="table-wrapper mt-2"
+            role="region"
+            tabindex="0"
+            aria-labelledby="om-hourly-table-caption"
+          >
+            <table class="data-table text-[0.85rem]">
+              <caption id="om-hourly-table-caption" class="sr-only">
+                {m.weather_table_toggle()}
+              </caption>
+              <thead>
                 <tr>
-                  <th scope="row">{formatIso(h.iso)}</th>
-                  <td>{h.temp}°</td>
-                  <td>{h.feelsLike}°</td>
-                  <td>{h.pop}%</td>
+                  <th scope="col">{m.weather_table_time()}</th>
+                  <th scope="col">{m.weather_table_temp()}</th>
+                  <th scope="col">{m.weather_table_feels()}</th>
+                  <th scope="col">{m.weather_table_precip()}</th>
                 </tr>
-              {/each}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {#each hours as h (h.iso)}
+                  <tr>
+                    <th scope="row">{formatIso(h.iso)}</th>
+                    <td>
+                      <span class="table-cell-label">
+                        {m.weather_table_temp()}
+                      </span>
+                      {h.temp}°
+                    </td>
+                    <td>
+                      <span class="table-cell-label">
+                        {m.weather_table_feels()}
+                      </span>
+                      {h.feelsLike}°
+                    </td>
+                    <td>
+                      <span class="table-cell-label">
+                        {m.weather_table_precip()}
+                      </span>
+                      {h.pop}%
+                    </td>
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
         </details>
       </section>
     {/if}
@@ -563,10 +591,12 @@
       </div>
     {/if}
 
-    <p class="mt-6 mb-6 text-center">
-      {m.weather_footer_openmeteo()}
-      <a href="https://github.com/jquagga/swa">Simple Weather</a>.
-    </p>
+    <footer class="mt-6 mb-6 text-center">
+      <p>
+        {m.weather_footer_openmeteo()}
+        <a href="https://github.com/jquagga/swa">Simple Weather</a>.
+      </p>
+    </footer>
   </div>
 
   {#snippet failed(error, reset)}

@@ -82,12 +82,9 @@
 
   // Use the View Transitions API when the browser supports it.
   onNavigate((navigation) => {
-    const doc = document as Document & {
-      startViewTransition?: (cb: () => void | Promise<void>) => void;
-    };
-    if (!doc.startViewTransition) return;
+    if (!document.startViewTransition) return;
     return new Promise<void>((resolve) => {
-      doc.startViewTransition(async () => {
+      document.startViewTransition(async () => {
         resolve();
         await navigation.complete;
       });
@@ -214,10 +211,13 @@
 
 <header class="mb-4 border-b border-zinc-200 dark:border-zinc-800">
   <div
-    class="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6"
+    class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6"
   >
     <a href="/" class="text-lg font-bold no-underline">{m.app_title()}</a>
-    <nav class="flex flex-wrap items-center gap-2 text-sm" aria-label="Site">
+    <nav
+      class="flex w-full flex-wrap items-center gap-2 text-sm sm:w-auto"
+      aria-label="Site"
+    >
       {#if prefsReady}
         <div
           class="flex overflow-hidden rounded-md border border-zinc-200 dark:border-zinc-700"
@@ -248,7 +248,7 @@
         <label class="flex items-center gap-1 text-[0.8rem]">
           <span class="sr-only">{m.nav_language_label()}</span>
           <select
-            class="cursor-pointer rounded-md border border-zinc-200 bg-transparent px-1.5 py-1 text-[0.8rem] dark:border-zinc-700"
+            class="cursor-pointer rounded-md border border-zinc-200 bg-transparent px-1.5 py-1 text-base dark:border-zinc-700"
             aria-label={m.nav_language_label()}
             value={prefs.locale}
             onchange={(e) =>
@@ -299,4 +299,6 @@
   </div>
 </header>
 
-{@render children()}
+<main>
+  {@render children()}
+</main>

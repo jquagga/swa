@@ -60,6 +60,8 @@
   ],
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone"],
+  "theme_color": "#0369a1",
+  "background_color": "#ffffff",
   "orientation": "any",
   "scope": "/",
   "id": "/",
