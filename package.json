@@ -41,11 +41,11 @@
     "typescript": "6.0.3",
     "vite": "catalog:",
     "vitest": "catalog:",
-    "wrangler": "4.171.0",
+    "wrangler": "4.171.1",
     "vite-plus": "catalog:"
   },
   "dependencies": {
-    "chart.js": "4.6.2",
+    "chart.js": "4.6.3",
     "maplibre-gl": "6.21.0",
     "openmeteo": "1.2.3"
   },
