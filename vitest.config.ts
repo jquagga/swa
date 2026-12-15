@@ -14,6 +14,14 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/lib/**/*.ts", "src/routes/**/*.ts"],
+      // Baselined against current coverage (80.4/77.2/77.8/83.1) — tighten
+      // these upward as the suite grows; never lower them.
+      thresholds: {
+        statements: 75,
+        branches: 72,
+        functions: 72,
+        lines: 78,
+      },
       exclude: [
         "**/*.test.ts",
         "src/lib/paraglide/**",

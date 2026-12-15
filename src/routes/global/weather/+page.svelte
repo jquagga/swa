@@ -1,5 +1,6 @@
 <script lang="ts">
   import { page } from "$app/state";
+  import { ensureChartLib } from "#lib/chart-loader.js";
   import { buildOpenMeteoChartConfig } from "#lib/openmeteo-chart.js";
   import {
     buildHourlyDisplay,
@@ -24,27 +25,6 @@
   } from "#lib/zfp/index.js";
   import type { Chart as ChartInstance } from "chart.js";
   import * as m from "#lib/paraglide/messages.js";
-
-  let chartLib: typeof import("chart.js") | null = null;
-  async function ensureChartLib(): Promise<typeof import("chart.js")> {
-    if (!chartLib) {
-      const mod = await import("chart.js");
-      mod.Chart.register(
-        mod.LineController,
-        mod.LineElement,
-        mod.BarController,
-        mod.BarElement,
-        mod.PointElement,
-        mod.LinearScale,
-        mod.CategoryScale,
-        mod.Tooltip,
-        mod.Legend,
-        mod.Filler,
-      );
-      chartLib = mod;
-    }
-    return chartLib;
-  }
 
   let series = $state.raw<HourlySeries | null>(null);
   let timezone = $state("UTC");

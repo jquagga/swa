@@ -34,3 +34,6 @@ tsconfig.tsbuildinfo
 .opencode/*
 .vitest/*
 .omp/*
+/test-results/
+/playwright-report/
+/.lighthouseci/

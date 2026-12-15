@@ -29,15 +29,15 @@
   ],
   "screenshots": [
     {
-      "src": "/web-app-manifest-512x512.png",
-      "sizes": "512x512",
+      "src": "/screenshots/forecast-wide.png",
+      "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
       "label": "Simple Weather forecast"
     },
     {
-      "src": "/web-app-manifest-192x192.png",
-      "sizes": "192x192",
+      "src": "/screenshots/forecast-narrow.png",
+      "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Simple Weather forecast (mobile)"
@@ -56,11 +56,24 @@
           "type": "image/png"
         }
       ]
+    },
+    {
+      "name": "Worldwide forecast",
+      "short_name": "Worldwide",
+      "description": "Open Simple Weather with worldwide Open-Meteo forecasts",
+      "url": "/global",
+      "icons": [
+        {
+          "src": "/web-app-manifest-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ],
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone"],
-  "theme_color": "#0369a1",
+  "theme_color": "#ffffff",
   "background_color": "#ffffff",
   "orientation": "any",
   "scope": "/",
@@ -70,7 +83,7 @@
     "client_mode": "focus-existing"
   },
   "handle_links": "preferred",
-  "description": "Simple Weather is a small webpage which provides weather from the US National Weather Service.",
+  "description": "Simple Weather provides US National Weather Service forecasts plus worldwide forecasts via Open-Meteo — a responsive, mobile-friendly, offline-capable weather PWA.",
   "categories": ["weather"],
   "prefer_related_applications": false
 }

@@ -44,13 +44,24 @@ async function writeMeta(meta: SwMeta): Promise<void> {
   }
 }
 
+// Cloudflare Workers Static Assets intentionally ignores these files (they are
+// control files, not served over HTTP), so precaching them in `install` would
+// 404 and abort service-worker activation.
+const UNSERVED_ASSET_PATHS: Record<string, true> = {
+  "/.assetsignore": true,
+  "/_headers": true,
+  "/_redirects": true,
+};
+
 // `immutable` (Vite output) and `assets` (static dir) paths are relative to
 // the base path, so resolve them to absolute pathnames that can be matched
 // against `url.pathname`.
-const ASSETS = new Set([
-  ...immutable.map((entry) => resolve(entry.path)),
-  ...assets.map((entry) => resolve(entry.path)),
-]);
+const ASSETS = new Set(
+  [
+    ...immutable.map((entry) => resolve(entry.path)),
+    ...assets.map((entry) => resolve(entry.path)),
+  ].filter((path) => !UNSERVED_ASSET_PATHS[path]),
+);
 
 // Prerendered offline fallback — must exist as a route (see /offline).
 const OFFLINE_FALLBACK = "/offline";
@@ -136,6 +147,66 @@ self.addEventListener("message", (event) => {
   }
 });
 
+interface PushPayload {
+  title?: string;
+  body?: string;
+  url?: string;
+  tag?: string;
+}
+
+// Severe-weather alerts from the cron worker (docs/push.md).
+self.addEventListener("push", (event) => {
+  const pushEvent = event as PushEvent;
+  async function show(): Promise<void> {
+    let data: PushPayload = {};
+    try {
+      data = pushEvent.data ? (pushEvent.data.json() as PushPayload) : {};
+    } catch {
+      // Malformed payloads still surface a generic notification.
+    }
+    await self.registration.showNotification(data.title || "Weather alert", {
+      body: data.body ?? "",
+      icon: "/web-app-manifest-192x192.png",
+      badge: "/favicon.png",
+      tag: data.tag,
+      data: { url: data.url ?? "/" },
+    });
+  }
+  event.waitUntil(show());
+});
+
+self.addEventListener("notificationclick", (event) => {
+  const { notification } = event as NotificationEvent;
+  notification.close();
+  const data: unknown = notification.data;
+  const target =
+    typeof data === "object" &&
+    data !== null &&
+    "url" in data &&
+    typeof data.url === "string"
+      ? data.url
+      : "/";
+
+  async function focusOrOpen(): Promise<void> {
+    const windows = await self.clients.matchAll({
+      type: "window",
+      includeUncontrolled: true,
+    });
+    for (const client of windows) {
+      if (new URL(client.url).origin === self.location.origin) {
+        const focused = await client.focus();
+        // Only same-origin targets; anything else falls back to openWindow.
+        if (target.startsWith("/")) {
+          await focused.navigate(target);
+        }
+        return;
+      }
+    }
+    await self.clients.openWindow(target);
+  }
+  event.waitUntil(focusOrOpen());
+});
+
 self.addEventListener("fetch", (event) => {
   // ignore POST requests etc
   if (event.request.method !== "GET") return;
@@ -212,7 +283,8 @@ self.addEventListener("fetch", (event) => {
       if (
         response.status === 200 &&
         url.origin === self.location.origin &&
-        !url.search
+        !url.search &&
+        !url.pathname.startsWith("/push/")
       ) {
         cache.put(event.request, response.clone()).catch(() => {});
       }

@@ -9,6 +9,16 @@
   },
   "workers_dev": true,
   "preview_urls": true,
+  // Web Push alert subscriptions (see docs/push.md). Must be the SAME
+  // namespace id as PUSH_SUBS in push-cron/wrangler.jsonc.
+  "kv_namespaces": [
+    { "binding": "PUSH_SUBS", "id": "e52e596a3b034b8d98997d6187363977" },
+  ],
+  // Base64url uncompressed P-256 point from scripts/generate-vapid.mjs.
+  // Empty disables the UI (the /push/vapid-key route answers 503).
+  "vars": {
+    "VAPID_PUBLIC_KEY": "BNBKX1iYkg7IS2FI8_v0Y9KxVL6Oih_toR05TnuIRCK7XngFXfox7BcEYFjL_lKB8GEmy5znqVyiKumIWI1WfYE",
+  },
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1,

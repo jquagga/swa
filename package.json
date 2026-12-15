@@ -21,11 +21,14 @@
     "test": "vp test run",
     "test:watch": "vp test watch",
     "test:coverage": "vp test run --coverage",
+    "test:e2e": "playwright test",
     "deploy": "pnpm run build && wrangler deploy",
     "cf-typegen": "wrangler types src/worker-configuration.d.ts"
   },
   "devDependencies": {
     "@inlang/paraglide-js": "3.5.0",
+    "@lhci/cli": "0.14.0",
+    "@playwright/test": "^1.65.2",
     "@sveltejs/adapter-cloudflare": "9.0.1",
     "@sveltejs/kit": "3.5.0",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
@@ -34,15 +37,16 @@
     "@vitest/coverage-v8": "catalog:",
     "eslint-plugin-svelte": "3.24.1",
     "globals": "17.15.0",
+    "http_ece": "^1.2.1",
     "picomatch": "4.0.7",
     "svelte": "5.60.2",
     "svelte-check": "4.7.9",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vite": "catalog:",
+    "vite-plus": "catalog:",
     "vitest": "catalog:",
-    "wrangler": "4.171.1",
-    "vite-plus": "catalog:"
+    "wrangler": "4.171.1"
   },
   "dependencies": {
     "chart.js": "4.6.3",

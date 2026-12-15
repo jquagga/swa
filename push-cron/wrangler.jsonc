@@ -1,0 +1,19 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "swa-push-cron",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-05-26",
+  // MUST be the same KV namespace as the app's PUSH_SUBS binding in
+  // ../wrangler.jsonc — the app writes subscriptions, this worker reads them.
+  // Create it once: `wrangler kv namespace create PUSH_SUBS`, then paste the
+  // printed id into both files (see docs/push.md).
+  "kv_namespaces": [
+    { "binding": "PUSH_SUBS", "id": "e52e596a3b034b8d98997d6187363977" },
+  ],
+  "triggers": {
+    "crons": ["*/5 * * * *"],
+  },
+  "observability": {
+    "enabled": true,
+  },
+}
