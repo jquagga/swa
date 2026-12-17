@@ -5,15 +5,19 @@
   "license": "AGPL-3.0-only",
   "type": "module",
   "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "^22.23.0 || ^24.22.0 || >=26.12.0"
+  },
   "scripts": {
     "preinstall": "npx only-allow pnpm",
     "dev": "vp dev",
     "build": "vp build",
-    "preview": "pnpm run build && wrangler dev",
-    "prepare": "vp config && svelte-kit sync || echo ''",
+    "preview": "pnpm run build && vp preview",
+    "prepare": "vp config && svelte-kit sync && pnpm run paraglide && pnpm run cf-typegen",
     "paraglide": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy cookie localStorage baseLocale --emit-ts-declarations",
-    "precheck": "pnpm run paraglide",
+    "precheck": "pnpm run paraglide && pnpm run cf-typegen",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "precheck:watch": "pnpm run paraglide && pnpm run cf-typegen",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "format": "vp fmt .",
     "format:check": "vp fmt --check .",
@@ -21,8 +25,8 @@
     "test": "vp test run",
     "test:watch": "vp test watch",
     "test:coverage": "vp test run --coverage",
-    "deploy": "pnpm run build && wrangler deploy",
-    "cf-typegen": "wrangler types src/worker-configuration.d.ts"
+    "deploy": "cf deploy",
+    "cf-typegen": "cf workers types"
   },
   "devDependencies": {
     "@inlang/paraglide-js": "3.5.1",
@@ -32,6 +36,7 @@
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "catalog:",
+    "cf": "1.0.0",
     "eslint-plugin-svelte": "3.24.1",
     "globals": "17.15.0",
     "picomatch": "4.0.7",
@@ -40,9 +45,8 @@
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vite": "catalog:",
-    "vitest": "catalog:",
-    "wrangler": "4.172.1",
-    "vite-plus": "catalog:"
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
   },
   "dependencies": {
     "chart.js": "4.6.3",

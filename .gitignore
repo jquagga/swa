@@ -4,11 +4,13 @@ node_modules
 .output
 .vercel
 .netlify
-.wrangler
+.cloudflare
 /.svelte-kit
 /build
 /coverage
 skills-lock.json
+.wrangler
+project.inlang/cache/
 
 # OS
 .DS_Store
@@ -26,9 +28,6 @@ vite.config.ts.timestamp-*
 
 .dev.vars*
 !.dev.vars.example
-# Cloudflare Types
-/worker-configuration.d.ts
-
 tsconfig.tsbuildinfo
 .agents/*
 .opencode/*

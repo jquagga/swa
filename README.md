@@ -25,7 +25,7 @@
 
 ### Prerequisites
 
-- Node.js `^22.18.0 || ^24.11.0 || >=26.0.0` (required by the Vite+ CLI) and [pnpm](https://pnpm.io/) — this is a pnpm-only repo (`preinstall: only-allow pnpm`, `engine-strict=true`)
+- Node.js `^22.23.0 || ^24.22.0 || >=26.12.0` (required by the Cloudflare CLI) and [pnpm](https://pnpm.io/) — this is a pnpm-only repo (`preinstall: only-allow pnpm`, `engine-strict=true`)
 
 ### Install and run locally
 
@@ -37,7 +37,7 @@ pnpm dev
 ### Useful commands
 
 ```sh
-pnpm check     # typecheck (svelte-kit sync && svelte-check)
+pnpm check     # generate Paraglide + Cloudflare types, then typecheck
 pnpm exec vp check  # Vite+ built-in: Oxfmt + Oxlint + tsrs type checks
 pnpm format    # format all files with Oxfmt (`vp fmt`)
 pnpm format:check  # verify formatting (`vp fmt --check`)
@@ -46,9 +46,9 @@ pnpm test      # unit tests once (`vp test` / Vitest 5, `src/**/*.test.ts`)
 pnpm test:watch  # unit tests in watch mode (`vp test watch`)
 pnpm test:coverage  # unit tests with V8 coverage (`/coverage`, gitignored)
 pnpm build     # production build (`vp build`)
-pnpm preview   # build + wrangler dev
-pnpm deploy    # build + wrangler deploy (Cloudflare Workers)
-pnpm cf-typegen  # regenerate src/worker-configuration.d.ts
+pnpm preview   # build + `vp preview` in the local workerd runtime
+pnpm deploy    # build + deploy to Cloudflare Workers (`cf deploy`)
+pnpm cf-typegen  # regenerate .cloudflare/types/index.d.ts
 ```
 
 > [!NOTE]
