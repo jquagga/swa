@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "license": "AGPL-3.0-only",
   "type": "module",
-  "packageManager": "pnpm@12.27.0",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "preinstall": "npx only-allow pnpm",
     "dev": "vp dev",
@@ -25,9 +25,9 @@
     "cf-typegen": "wrangler types src/worker-configuration.d.ts"
   },
   "devDependencies": {
-    "@inlang/paraglide-js": "3.5.0",
-    "@sveltejs/adapter-cloudflare": "9.0.1",
-    "@sveltejs/kit": "3.5.0",
+    "@inlang/paraglide-js": "3.5.1",
+    "@sveltejs/adapter-cloudflare": "10.0.0",
+    "@sveltejs/kit": "3.5.2",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "26.6.11",
@@ -41,7 +41,7 @@
     "typescript": "6.0.3",
     "vite": "catalog:",
     "vitest": "catalog:",
-    "wrangler": "4.171.1",
+    "wrangler": "4.172.1",
     "vite-plus": "catalog:"
   },
   "dependencies": {
