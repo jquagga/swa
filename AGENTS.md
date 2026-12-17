@@ -13,11 +13,11 @@ SvelteKit 3 + Svelte 5 PWA (client-rendered) deployed to Cloudflare Workers. Dua
 - `pnpm build` — production build (`vp build`)
 - `pnpm preview` — build + `vp preview` in the local `workerd` runtime
 - `pnpm deploy` — build + deploy via `cf deploy`
-- `pnpm cf-typegen` — regenerate `.cloudflare/types/index.d.ts` via `cf workers types`; never hand-edit that file
+- `pnpm cf-typegen` — regenerate `.cloudflare/types/index.d.ts` via `cf workers types`; never hand-edit that file. `prepare` generates Paraglide and Cloudflare types on install for `vp check`, and `precheck`/`precheck:watch` generate them before their typechecks.
 - typescript pinned to 6.x — svelte-check 4 rejects TS7 without an experimental dual-install setup; `renovate.json` blocks `>=7` and adds `group:vitePlus`
-- Requires pnpm (`preinstall: only-allow pnpm`, `engine-strict=true` in `.npmrc`) and Node `^22.18.0 || ^24.11.0 || >=26.0.0` (Vite+ CLI requirement)
+- Requires pnpm (`preinstall: only-allow pnpm`, `engine-strict=true` in `.npmrc`) and Node `^22.23.0 || ^24.22.0 || >=26.12.0` (Cloudflare CLI requirement; enforced in `package.json#engines`)
 - No library build: this is an app, so use `vp build`, not `vp pack`
-- Pre-commit hook `.vite-hooks/pre-commit` runs `vp staged` (`vp check --fix` on staged files from the `staged` block); `prepare` runs `vp config && svelte-kit sync`
+- Pre-commit hook `.vite-hooks/pre-commit` runs `vp staged` (`vp check --fix` on staged files from the `staged` block); `prepare` runs `vp config && svelte-kit sync`, then generates Paraglide and Cloudflare types
 
 ## Architecture
 

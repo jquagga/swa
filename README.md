@@ -25,7 +25,7 @@
 
 ### Prerequisites
 
-- Node.js `^22.18.0 || ^24.11.0 || >=26.0.0` (required by the Vite+ CLI) and [pnpm](https://pnpm.io/) — this is a pnpm-only repo (`preinstall: only-allow pnpm`, `engine-strict=true`)
+- Node.js `^22.23.0 || ^24.22.0 || >=26.12.0` (required by the Cloudflare CLI) and [pnpm](https://pnpm.io/) — this is a pnpm-only repo (`preinstall: only-allow pnpm`, `engine-strict=true`)
 
 ### Install and run locally
 
