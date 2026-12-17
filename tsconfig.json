@@ -9,9 +9,8 @@
   "exclude": [
     "node_modules/**",
     ".svelte-kit/output/**",
-    ".svelte-kit/cloudflare/**",
-    ".svelte-kit/cloudflare-tmp/**",
-    ".wrangler/**",
+    ".cloudflare/output/**",
+    ".cloudflare/state/**",
     "build/**",
     "src/service-worker.js",
     "src/service-worker/**/*.js",
@@ -20,5 +19,5 @@
     "src/service-worker.d.ts",
     "src/service-worker/**/*.d.ts"
   ],
-  "include": ["src"]
+  "include": ["src", "cloudflare.config.ts", ".cloudflare/types"]
 }
