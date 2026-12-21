@@ -30,18 +30,18 @@
   },
   "devDependencies": {
     "@inlang/paraglide-js": "3.5.1",
-    "@sveltejs/adapter-cloudflare": "10.0.0",
-    "@sveltejs/kit": "3.5.2",
+    "@sveltejs/adapter-cloudflare": "10.0.1",
+    "@sveltejs/kit": "3.5.3",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@tailwindcss/vite": "4.3.5",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@vitest/coverage-v8": "catalog:",
-    "cf": "1.0.0",
+    "cf": "1.1.0",
     "eslint-plugin-svelte": "3.24.1",
     "globals": "17.15.0",
     "picomatch": "4.0.7",
-    "svelte": "5.60.2",
-    "svelte-check": "4.7.9",
+    "svelte": "5.61.0",
+    "svelte-check": "4.8.0",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vite": "catalog:",
@@ -50,7 +50,7 @@
   },
   "dependencies": {
     "chart.js": "4.6.3",
-    "maplibre-gl": "6.21.0",
+    "maplibre-gl": "6.22.0",
     "openmeteo": "1.2.3"
   },
   "imports": {
