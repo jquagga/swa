@@ -40,7 +40,7 @@
     "eslint-plugin-svelte": "3.24.1",
     "globals": "17.15.0",
     "picomatch": "4.0.7",
-    "svelte": "5.62.0",
+    "svelte": "5.63.0",
     "svelte-check": "4.8.1",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
