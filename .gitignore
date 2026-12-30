@@ -33,3 +33,4 @@ tsconfig.tsbuildinfo
 .opencode/*
 .vitest/*
 .omp/*
+.vitest/
